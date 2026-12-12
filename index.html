@@ -588,8 +588,14 @@ button img[alt*="恐竜"]{width:100%!important;max-width:100%!important;height:a
 </style><style id="kyoryu-hero-fix2">
 button:has(img[alt*="恐竜"]){overflow:visible!important}
 button img[alt*="恐竜"]{width:min(94vw,680px)!important;max-width:94vw!important;height:auto!important;position:relative!important;left:50%!important;transform:translateX(-50%)!important}
+</style><style id="kyoryu-single-style">
+#kyoryu-switch{display:none!important}
+body{padding-top:0!important}
+nav:not(#kyoryu-switch),header{top:0!important;flex-wrap:wrap!important;gap:8px!important}
+html{scroll-padding-top:90px!important}
+#kyoryu-single{display:inline-flex;align-items:center;background:#93c5fd;color:#1a1a2e;border:2px solid #1a1a2e;border-radius:999px;padding:7px 10px;font-weight:800;font-size:12px;line-height:1;text-decoration:none;box-shadow:2px 2px 0 #1a1a2e;white-space:nowrap}
 </style></head>
-<body><nav id="kyoryu-switch" aria-label="Site switcher" style="display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 12px;background:#fff3b0;border-bottom:3px solid #1a1a2e;font-family:sans-serif;font-weight:800;position:relative;z-index:9999"><a href="https://kyoryustudio.com/" aria-current="page" style="background:#ffd93b;color:#1a1a2e;border:2px solid #1a1a2e;border-radius:999px;padding:5px 16px;text-decoration:none;box-shadow:2px 2px 0 #1a1a2e">🎓 学術支援</a><a href="https://web.kyoryustudio.com/" style="background:#ffffff;color:#1a1a2e;border:2px solid #1a1a2e;border-radius:999px;padding:5px 16px;text-decoration:none;box-shadow:2px 2px 0 #1a1a2e">💻 Web・AI支援</a></nav>
+<body>
 
 <nav>
   <div class="wrap">
@@ -2044,5 +2050,5 @@ function setLang(l,updateUrl){
   });
 })();
 </script>
-<script id="kyoryu-switch-guard">(function(){function ensure(){if(document.getElementById('kyoryu-switch'))return;var n=document.createElement('nav');n.id='kyoryu-switch';n.setAttribute('aria-label','Site switcher');n.style.cssText='display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 12px;background:#fff3b0;border-bottom:3px solid #1a1a2e;font-family:sans-serif;font-weight:800;position:relative;z-index:9999';n.innerHTML='<a href="https://kyoryustudio.com/" aria-current="page" style="background:#ffd93b;color:#1a1a2e;border:2px solid #1a1a2e;border-radius:999px;padding:5px 16px;text-decoration:none;box-shadow:2px 2px 0 #1a1a2e">🎓 学術支援</a><a href="https://web.kyoryustudio.com/" style="background:#ffffff;color:#1a1a2e;border:2px solid #1a1a2e;border-radius:999px;padding:5px 16px;text-decoration:none;box-shadow:2px 2px 0 #1a1a2e">💻 Web・AI支援</a>';document.body.insertBefore(n,document.body.firstChild);}ensure();new MutationObserver(ensure).observe(document.body,{childList:true});})();</script></body>
+<script id="kyoryu-single-script">(function(){function ensure(){var old=document.getElementById('kyoryu-switch');if(old)old.remove();if(document.getElementById('kyoryu-single'))return;var els=[].slice.call(document.querySelectorAll('button,select,a'));var lang=els.find(function(e){return /日本語|English|中文|言語|🌐/.test(e.textContent||'');});var target=lang||els.find(function(e){return /無料見積もり|無料相談/.test(e.textContent||'');});var a=document.createElement('a');a.id='kyoryu-single';a.href='https://web.kyoryustudio.com/';a.textContent='💻 Web・AI支援';if(target&&target.parentNode){target.parentNode.insertBefore(a,target.nextSibling);}else{var nav=document.querySelector('nav,header');if(nav)nav.appendChild(a);}}ensure();new MutationObserver(ensure).observe(document.body,{childList:true,subtree:true});})();</script></body>
 </html>
