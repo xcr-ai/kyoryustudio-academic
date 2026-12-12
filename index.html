@@ -1,7 +1,6 @@
 <!doctype html>
 <html lang="ja">
 <head>
- <style id="kyoryu-nav-v9">@media(min-width:1081px){html body nav .wrap .logo{flex:0 0 auto!important}html body nav .wrap{display:flex!important;align-items:center!important;gap:14px!important;flex-wrap:nowrap!important}html body nav .links{display:flex!important;align-items:center!important;gap:14px!important;flex-wrap:nowrap!important;flex:1 1 auto!important;min-width:0!important;justify-content:flex-end!important}html body nav .links a{white-space:nowrap!important;font-size:14px!important}html body nav .kyoryu-group{flex:0 0 auto!important}}html body nav #kyoryu-single,html body nav .kyoryu-lang-btn,html body nav .lang-toggle{display:inline-flex!important;align-items:center!important;justify-content:center!important;height:36px!important;min-height:36px!important;max-height:36px!important;padding:0 14px!important;background:#fff!important;color:#111!important;border:2.5px solid #111!important;border-radius:0!important;box-shadow:3px 3px 0 #111!important;font-size:13px!important;font-weight:900!important;line-height:1!important;white-space:nowrap!important;box-sizing:border-box!important}html body nav .kyoryu-lang-btn *{font-size:13px!important;font-weight:900!important;line-height:1!important}@media(max-width:760px){html body nav #kyoryu-single,html body nav .kyoryu-lang-btn,html body nav .lang-toggle{height:32px!important;min-height:32px!important;max-height:32px!important;padding:0 8px!important;font-size:11px!important;box-shadow:2px 2px 0 #111!important}html body nav .kyoryu-lang-btn *{font-size:11px!important}}</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
@@ -163,6 +162,7 @@ nav .btn{min-height:42px;padding:7px 18px;box-shadow:none;font-size:.92rem;white
 .logo:hover img,.logo:focus-visible img{transform:rotate(-9deg) scale(1.1)}
 .code-chip{animation:chipWiggle 4.5s ease-in-out infinite}
 .tools:hover .track{animation-play-state:paused}
+.hero .reveal{opacity:1;transform:none}
 .reveal{opacity:0;transform:translateY(24px)}
 .reveal.in{opacity:1;transform:none;transition:opacity .55s ease,transform .55s cubic-bezier(.2,.9,.3,1.12)}
 @keyframes dinoBob{
@@ -573,23 +573,12 @@ body.promo-expired .hero-coupon,body.promo-expired .coupon{display:none}
 .article-cta .final-cta .ghost{background:#fff}
 .article-nav{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;margin-top:30px}
 .article-nav a{font-weight:900;padding:10px 4px}
+nav .web-link{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;height:42px;min-height:42px;padding:7px 13px;background:#fff;color:#141310;border:2.5px solid #141310;border-radius:0;box-shadow:3px 3px 0 #141310;font-weight:900;font-size:.92rem;line-height:1.2;white-space:nowrap;flex:0 0 auto;text-decoration:none;cursor:pointer}
+nav .lang-toggle,nav .btn{height:42px;border-radius:0;white-space:nowrap;flex:0 0 auto}
+nav .lang-toggle{font-weight:900}
+@media(max-width:640px){nav{gap:6px}nav .logo{font-size:.95rem}nav .lang-toggle,nav .web-link,nav .btn{height:36px;min-height:36px;padding:5px 7px;font-size:.78rem}}
 </style>
-<style id="kyoryu-top-fix">
-html{scroll-padding-top:170px!important}
-body{padding-top:52px!important}
-#kyoryu-switch{position:fixed!important;top:0!important;left:0!important;right:0!important;height:52px!important;box-sizing:border-box!important;display:flex!important;z-index:2147483647!important}
-nav:not(#kyoryu-switch),header{top:52px!important}
-h1{scroll-margin-top:170px!important}
-.hero-visual{width:100%!important;max-width:100%!important}
-.hero-visual img,.hero img{width:100%!important;max-width:none!important;height:auto!important;display:block!important;object-fit:cover!important}
-img[alt*="恐竜"]{width:min(96vw,680px)!important;max-width:96vw!important;height:auto!important}
-</style><style id="kyoryu-hero-fix">
-button:has(img[alt*="恐竜"]){width:100%!important;max-width:100%!important;box-sizing:border-box!important}
-button img[alt*="恐竜"]{width:100%!important;max-width:100%!important;height:auto!important;display:block!important}
-</style><style id="kyoryu-hero-fix2">
-button:has(img[alt*="恐竜"]){overflow:visible!important}
-button img[alt*="恐竜"]{width:min(94vw,680px)!important;max-width:94vw!important;height:auto!important;position:relative!important;left:50%!important;transform:translateX(-50%)!important}
-</style></head>
+</head>
 <body>
 
 <nav>
@@ -611,7 +600,7 @@ button img[alt*="恐竜"]{width:min(94vw,680px)!important;max-width:94vw!importa
         <button type="button" role="menuitemradio" data-lang="zh" aria-checked="false" lang="zh-CN">中文<span class="tick" aria-hidden="true">✓</span></button>
       </div>
     </div>
-    <a class="btn" href="#/contact" data-i18n="nav_cta">無料見積もり</a>
+    <a class="web-link" href="https://web.kyoryustudio.com/">Web・AI支援</a><a class="btn" href="#/contact" data-i18n="nav_cta">無料見積もり</a>
   </div>
 </nav>
 
@@ -2045,5 +2034,5 @@ function setLang(l,updateUrl){
   });
 })();
 </script>
-<style id="kyoryu-single-style">#kyoryu-switch{display:none!important}.kyoryu-group{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto}#kyoryu-single,.kyoryu-lang-btn{display:inline-flex!important;align-items:center!important;justify-content:center!important;height:36px!important;box-sizing:border-box!important;padding:0 14px!important;border:1.5px solid #111!important;border-radius:999px!important;background:#fff!important;color:#111!important;font-family:inherit!important;font-size:13px!important;font-weight:700!important;line-height:1!important;text-decoration:none!important;white-space:nowrap!important;flex:0 0 auto!important;cursor:pointer;box-shadow:none!important}@media(max-width:700px){#kyoryu-single,.kyoryu-lang-btn{height:32px!important;padding:0 9px!important;font-size:11px!important}header nav,nav{display:flex!important;align-items:center!important;flex-wrap:nowrap!important;gap:6px!important;padding-left:8px!important;padding-right:8px!important;overflow:visible!important}header nav a:not(#kyoryu-single):not([href*='contact']):not([href*='#contact']):not(.kyoryu-logo){display:none!important}.kyoryu-logo{font-size:13px!important;white-space:nowrap!important;flex:0 1 auto!important;min-width:0!important;gap:4px!important}.kyoryu-logo *{font-size:13px!important}.kyoryu-logo img{width:26px!important;height:26px!important}header nav a[href*='contact']{height:32px!important;padding:0 9px!important;font-size:11px!important;display:inline-flex!important;align-items:center!important;box-sizing:border-box!important;white-space:nowrap!important;flex:0 0 auto!important}header nav a[href*='contact'] *{font-size:11px!important}}</style><script id="kyoryu-single-script">(function(){function vis(e){var r=e.getBoundingClientRect();return r.width>0&&r.height>0}function run(){document.querySelectorAll('#kyoryu-switch').forEach(function(e){e.remove()});document.querySelectorAll('footer a').forEach(function(e){var t=(e.textContent||'').trim();if(/^(学術支援サイト|Web・AI支援サイト|学術支援|Web・AI支援)$/.test(t))e.remove()});if(document.getElementById('kyoryu-single'))return;var nav=document.querySelector('header nav')||document.querySelector('nav')||document.querySelector('header');if(!nav)return;Array.prototype.slice.call(nav.querySelectorAll('a,button')).forEach(function(e){var t=(e.textContent||'').trim();if(/Web・AI支援|学術支援|学術サイト/.test(t)&&t.indexOf('無料見積もり')<0&&t.indexOf('恐竜')<0){var li=e.closest('li');(li||e).remove()}});var els=Array.prototype.slice.call(nav.querySelectorAll('a,button,select'));var lang=null,est=null;els.forEach(function(e){var t=(e.textContent||'').trim();if(t.indexOf('恐竜スタジオ')>=0)e.classList.add('kyoryu-logo');if(!lang&&vis(e)&&/(日本語|English|中文|한국어)/.test(t)&&t.length<20)lang=e;if(!est&&vis(e)&&t.indexOf('無料見積もり')>=0)est=e});if(lang)lang.classList.add('kyoryu-lang-btn');var a=document.createElement('a');a.id='kyoryu-single';a.href='https://web.kyoryustudio.com/';a.textContent='Web・AI支援';if(lang){lang.after(a)}else if(est){var w=document.createElement('span');w.className='kyoryu-group';est.before(w);w.appendChild(a);w.appendChild(est);if(window.innerWidth<=700)w.style.setProperty('margin-left','auto','important')}else{nav.appendChild(a)}var par=a.parentElement;if(par){par.style.setProperty('display','flex','important');par.style.setProperty('align-items','center','important');par.style.setProperty('flex-wrap','nowrap','important');par.style.setProperty('gap','6px','important')}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run()})();</script><style id="kyoryu-v6-style">#kyoryu-single,.kyoryu-lang-btn,.kyoryu-est{height:36px!important;min-height:36px!important;max-height:36px!important;box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;line-height:1!important}.kyoryu-lang-btn *,.kyoryu-est *{font-size:13px!important;line-height:1!important}.kyoryu-est{padding:0 14px!important;font-size:13px!important;white-space:nowrap!important;flex:0 0 auto!important}@media(max-width:700px){#kyoryu-single,.kyoryu-lang-btn,.kyoryu-est{height:32px!important;min-height:32px!important;max-height:32px!important}.kyoryu-lang-btn *,.kyoryu-est *{font-size:11px!important}.kyoryu-est{padding:0 9px!important;font-size:11px!important}}</style><script id="kyoryu-v6-script">document.querySelectorAll('header nav a,nav a').forEach(function(e){if((e.textContent||'').indexOf('無料見積もり')>=0)e.classList.add('kyoryu-est')});</script><style id="kyoryu-v7-style">.reveal{opacity:1!important;transform:none!important}</style><style id="kyoryu-v8-style">.hero .wrap>div:first-child>*,.hero-points li{animation:none!important;opacity:1!important;transform:none!important}</style></body>
+</body>
 </html>
