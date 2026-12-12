@@ -595,11 +595,12 @@ nav:not(#kyoryu-switch),header{top:0!important}
 html{scroll-padding-top:90px!important}
 #kyoryu-single{display:inline-flex;align-items:center;gap:4px;padding:7px 12px;border-radius:999px;background:#2563eb;color:#fff!important;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap;flex-shrink:0}
 @media(max-width:700px){
-nav:not(#kyoryu-switch),header{flex-wrap:nowrap!important;gap:5px!important;padding-left:8px!important;padding-right:8px!important;justify-content:space-between!important}
-nav>*{min-width:0!important}
+nav .wrap,header .wrap{flex-wrap:nowrap!important;gap:5px!important;padding-left:8px!important;padding-right:8px!important}
+nav .wrap>*{min-width:0!important}
+nav .links{margin-left:0!important}
 nav a,nav button,nav select{font-size:11px!important;white-space:nowrap!important;padding-left:6px!important;padding-right:6px!important}
-nav>a:first-child{font-size:13px!important;gap:4px!important;padding-left:0!important}
-nav>a:first-child img{width:28px!important;height:28px!important}
+nav .logo{font-size:13px!important;gap:4px!important;padding-left:0!important}
+nav .logo img{width:28px!important;height:28px!important}
 #kyoryu-single{padding:6px 7px!important;font-size:11px!important}
 }
 </style></head>
@@ -2058,5 +2059,5 @@ function setLang(l,updateUrl){
   });
 })();
 </script>
-<script id="kyoryu-single-script">document.addEventListener('DOMContentLoaded',function(){if(document.getElementById('kyoryu-single'))return;var a=document.createElement('a');a.id='kyoryu-single';a.href='https://web.kyoryustudio.com/';a.textContent='💻 Web・AI支援';var lang=[...document.querySelectorAll('button,select,a')].find(function(e){return /日本語|English/.test(e.textContent)});var target=lang||[...document.querySelectorAll('a,button')].find(function(e){return e.textContent.includes('無料見積もり')});if(target&&target.parentNode){target.parentNode.insertBefore(a,target.nextSibling)}else{document.querySelector('nav,header').appendChild(a)}});</script></body>
+<script id="kyoryu-single-script">document.addEventListener('DOMContentLoaded',function(){if(document.getElementById('kyoryu-single'))return;var a=document.createElement('a');a.id='kyoryu-single';a.href='https://web.kyoryustudio.com/';a.textContent='💻 Web・AI支援';var lang=[...document.querySelectorAll('button,select,a')].find(function(e){return /日本語|English/.test(e.textContent)});var target=lang||[...document.querySelectorAll('a,button')].find(function(e){return e.textContent.includes('無料見積もり')});if(target){var anchor=target;while(anchor.parentNode&&!(anchor.parentNode.classList&&anchor.parentNode.classList.contains('wrap'))&&!/^(NAV|HEADER)$/.test(anchor.parentNode.tagName)){anchor=anchor.parentNode}anchor.parentNode.insertBefore(a,anchor.nextSibling)}else{document.querySelector('nav .wrap,nav,header').appendChild(a)}});</script></body>
 </html>
