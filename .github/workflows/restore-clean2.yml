@@ -1,0 +1,45 @@
+name: restore-clean2
+on:
+  push:
+    paths: ['.github/workflows/restore-clean2.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Restore baseline c6f5b62 and add single Web link
+        run: |
+          test -f CNAME && cat CNAME
+          git show c6f5b62bcacaf0b248bc074499c3a316f3a1fc58:index.html > index.html
+          python3 <<'PY'
+          import re, pathlib
+          p = pathlib.Path('index.html')
+          s = p.read_text()
+          s, n = re.subn(r'<nav id="kyoryu-switch".*?</nav>', '', s, count=1, flags=re.S)
+          assert n == 1, 'switcher nav not found'
+          assert 'kyoryu-switch' not in s and 'kyoryu-single' not in s and 'kyoryu-btn' not in s
+          s = s.replace('.reveal{opacity:0;', '.hero .reveal{opacity:1;transform:none}\n.reveal{opacity:0;', 1)
+          css = ('nav .web-link{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;height:42px;min-height:42px;padding:7px 13px;background:#fff;color:#141310;border:2.5px solid #141310;border-radius:0;box-shadow:3px 3px 0 #141310;font-weight:900;font-size:.92rem;line-height:1.2;white-space:nowrap;flex:0 0 auto;text-decoration:none;cursor:pointer}\n'
+                 'nav .lang-toggle,nav .btn{height:42px;border-radius:0;white-space:nowrap;flex:0 0 auto}\n'
+                 'nav .lang-toggle{font-weight:900}\n'
+                 '@media(max-width:640px){nav{gap:6px}nav .logo{font-size:.95rem}nav .lang-toggle,nav .web-link,nav .btn{height:36px;min-height:36px;padding:5px 7px;font-size:.78rem}}\n')
+          anchor = '.lang-toggle:hover'
+          assert anchor in s, 'lang anchor missing'
+          s = s.replace(anchor, css + anchor, 1)
+          btn = '<a class="web-link" href="https://web.kyoryustudio.com/">Web\u30fbAI\u652f\u63f4</a>'
+          s, n = re.subn(r'(<a class="btn"[^>]*>)', btn + r'\1', s, count=1)
+          assert n == 1 and s.count('class="web-link"') == 1
+          p.write_text(s)
+          print('restored+button ok', len(s))
+          PY
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add index.html
+          git diff --cached --stat
+          git commit -m 'Restore pre-switcher academic page (c6f5b62), add single Web link beside language'
+          git push
