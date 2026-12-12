@@ -1,0 +1,32 @@
+name: fix-hero-nav
+on:
+  push:
+    paths: ['.github/workflows/fix-hero-nav.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Hero visible and mobile nav fit
+        run: |
+          python3 <<'PY'
+          import pathlib
+          p = pathlib.Path('index.html')
+          s = p.read_text()
+          old = '.hero .reveal{opacity:1;transform:none}'
+          assert old in s
+          s = s.replace(old, '.hero .reveal,.hero.reveal,.hero-text,.hero-img{opacity:1!important;transform:none!important;transition:none!important}', 1)
+          old2 = '@media(max-width:640px){nav{gap:6px}nav .logo{font-size:.95rem}nav .lang-toggle,nav .web-link,nav .btn{height:36px;min-height:36px;padding:5px 7px;font-size:.78rem}}'
+          assert old2 in s
+          s = s.replace(old2, '@media(max-width:640px){nav{gap:5px;width:calc(100% - 16px)}nav .logo{font-size:.8rem;gap:4px;flex:0 0 auto}nav .logo img{width:24px;height:24px}nav .lang-toggle,nav .web-link,nav .btn{height:36px;min-height:36px;padding:5px 6px;font-size:.74rem}}', 1)
+          p.write_text(s)
+          print('hero/nav ok')
+          PY
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add index.html
+          git commit -m 'Minimal hero reveal and mobile nav fit fix on restored page'
+          git push
