@@ -580,17 +580,23 @@ nav .lang-toggle{font-weight:900}
 </style>
 </head>
 <body>
+<script>
+(function(){var m={'#/services':'/services/','#/services/stats':'/services/stats/','#/services/design':'/services/design/','#/services/paper':'/services/paper/','#/services/present':'/services/present/','#/services/aiweb':'/services/aiweb/','#/guide':'/guide/','#/flow':'/flow/','#/faq':'/faq/','#/contact':'/contact/','#/blog':'/blog/'};
+function go(){var t=m[location.hash];if(t)location.replace(t);}
+go();window.addEventListener('hashchange',go);})();
+</script>
+
 
 <nav>
   <div class="wrap">
-    <a class="logo" href="#/"><img src="assets/dino.jpg" width="640" height="640" alt=""><span data-i18n="brand">恐竜スタジオ</span></a>
+    <a class="logo" href="/"><img src="/assets/dino.jpg" width="640" height="640" alt=""><span data-i18n="brand">恐竜スタジオ</span></a>
     <div class="navlinks">
-      <a href="#/services" data-i18n="nav_services">サービス・料金</a>
-      <a href="#/flow" data-i18n="nav_flow">ご依頼の流れ</a>
-      <a href="#/guide" data-i18n="nav_guide">検定の選び方</a>
+      <a href="/services/" data-i18n="nav_services">サービス・料金</a>
+      <a href="/flow/" data-i18n="nav_flow">ご依頼の流れ</a>
+      <a href="/guide/" data-i18n="nav_guide">検定の選び方</a>
       <a href="/blog/" data-i18n="nav_blog">ブログ</a>
-      <a href="#/faq" data-i18n="nav_faq">よくある質問</a>
-      <a href="#/contact" data-i18n="nav_contact">サイト内相談</a>
+      <a href="/faq/" data-i18n="nav_faq">よくある質問</a>
+      <a href="/contact/" data-i18n="nav_contact">サイト内相談</a>
     </div>
     <div class="lang" id="langBox">
       <button type="button" class="lang-toggle" id="langToggle" aria-haspopup="menu" aria-expanded="false" aria-label="言語 / Language / 语言"><span id="langCurrent">日本語</span><span class="chev" aria-hidden="true">▼</span></button>
@@ -600,7 +606,7 @@ nav .lang-toggle{font-weight:900}
         <button type="button" role="menuitemradio" data-lang="zh" aria-checked="false" lang="zh-CN">中文<span class="tick" aria-hidden="true">✓</span></button>
       </div>
     </div>
-    <a class="web-link" href="https://web.kyoryustudio.com/">Web・AI支援</a><a class="btn" href="#/contact" data-i18n="nav_cta">無料見積もり</a>
+    <a class="web-link" href="https://web.kyoryustudio.com/">Web・AI支援</a><a class="btn" href="/contact/" data-i18n="nav_cta">無料見積もり</a>
   </div>
 </nav>
 
@@ -611,13 +617,13 @@ nav .lang-toggle{font-weight:900}
       <span class="kicker" data-i18n="hero_kicker">研究計画・統計・論文・発表までワンストップ</span>
       <h1 data-i18n="hero_h1">研究の最初から発表まで、<br><span class="hl">まるごと</span>任せてください。</h1>
       <p class="lead" data-i18n="home_lead">研究計画から統計解析・論文・発表まで、業内低価格で一括サポート。日本語・English・中文対応。</p>
-      <div class="hero-cta"><a class="btn" href="#/contact" data-open-form data-i18n="hero_cta">このサイトで無料相談 →</a><a class="btn ghost" href="#/services" data-i18n="hero_prices">料金を見る</a></div>
+      <div class="hero-cta"><a class="btn" href="/contact/" data-open-form data-i18n="hero_cta">このサイトで無料相談 →</a><a class="btn ghost" href="/services/" data-i18n="hero_prices">料金を見る</a></div>
       <button type="button" class="hero-coupon" data-copy-code aria-label="KYORYU50"><span data-i18n="coupon_hero">Web限定・半額クーポン</span><b>KYORYU50</b><span data-copy-state data-i18n="coupon_copy">コピー</span><span class="coupon-days" id="couponDays"></span></button>
       <p class="hero-note" data-i18n="hero_note">全カテゴリ ¥3,000〜 ・ SPSS／AMOS ¥3,000〜 ・ 組み合わせ一括見積もり可</p>
     </div>
     <div class="hero-img">
       <button type="button" class="dino-stage" id="dinoBtn" aria-label="恐竜をタップすると挨拶します">
-        <img id="heroImg" src="assets/dino.jpg" fetchpriority="high" alt="スーツ姿の恐竜キャラクター（恐竜スタジオ）">
+        <img id="heroImg" src="/assets/dino.jpg" fetchpriority="high" alt="スーツ姿の恐竜キャラクター（恐竜スタジオ）">
         <span class="dino-say" id="dinoSay" aria-hidden="true"></span>
       </button>
       <span class="spark s1" aria-hidden="true"></span>
@@ -633,17 +639,17 @@ nav .lang-toggle{font-weight:900}
   <div class="wrap">
     <div class="home-head"><h2 data-i18n="home_cats_head">何をお手伝いしましょうか？</h2></div>
     <div class="cat-grid">
-      <a class="cat-card hot" href="#/services/stats"><span class="cat-num">1</span><span class="cat-body"><b data-i18n="cat1_t">統計・実証分析</b><small data-i18n="cat1_d">SPSS・AMOS・SmartPLS・R・Python・NVivoによる定量・質性分析</small><span class="cat-meta"><span class="cat-price">¥3,000〜</span><span data-i18n="home_detail">詳しく見る →</span></span></span></a>
-      <a class="cat-card" href="#/services/design"><span class="cat-num">2</span><span class="cat-body"><b data-i18n="cat2_t">研究設計</b><small data-i18n="cat2_d">研究計画書、質問紙設計、文献レビューで土台を固める</small><span class="cat-meta"><span class="cat-price">¥3,000〜</span><span data-i18n="home_detail">詳しく見る →</span></span></span></a>
-      <a class="cat-card" href="#/services/paper"><span class="cat-num">3</span><span class="cat-body"><b data-i18n="cat3_t">論文支援</b><small data-i18n="cat3_d">翻訳・校正、推敲指導、参考文献フォーマット</small><span class="cat-meta"><span class="cat-price">¥3,000〜</span><span data-i18n="home_detail">詳しく見る →</span></span></span></a>
-      <a class="cat-card" href="#/services/present"><span class="cat-num">4</span><span class="cat-body"><b data-i18n="cat4_t">発表支援</b><small data-i18n="cat4_d">学会PPT・ポスター、データ可視化、質疑応答対策、質性コーディング</small><span class="cat-meta"><span class="cat-price">¥3,000〜</span><span data-i18n="home_detail">詳しく見る →</span></span></span></a>
+      <a class="cat-card hot" href="/services/stats/"><span class="cat-num">1</span><span class="cat-body"><b data-i18n="cat1_t">統計・実証分析</b><small data-i18n="cat1_d">SPSS・AMOS・SmartPLS・R・Python・NVivoによる定量・質性分析</small><span class="cat-meta"><span class="cat-price">¥3,000〜</span><span data-i18n="home_detail">詳しく見る →</span></span></span></a>
+      <a class="cat-card" href="/services/design/"><span class="cat-num">2</span><span class="cat-body"><b data-i18n="cat2_t">研究設計</b><small data-i18n="cat2_d">研究計画書、質問紙設計、文献レビューで土台を固める</small><span class="cat-meta"><span class="cat-price">¥3,000〜</span><span data-i18n="home_detail">詳しく見る →</span></span></span></a>
+      <a class="cat-card" href="/services/paper/"><span class="cat-num">3</span><span class="cat-body"><b data-i18n="cat3_t">論文支援</b><small data-i18n="cat3_d">翻訳・校正、推敲指導、参考文献フォーマット</small><span class="cat-meta"><span class="cat-price">¥3,000〜</span><span data-i18n="home_detail">詳しく見る →</span></span></span></a>
+      <a class="cat-card" href="/services/present/"><span class="cat-num">4</span><span class="cat-body"><b data-i18n="cat4_t">発表支援</b><small data-i18n="cat4_d">学会PPT・ポスター、データ可視化、質疑応答対策、質性コーディング</small><span class="cat-meta"><span class="cat-price">¥3,000〜</span><span data-i18n="home_detail">詳しく見る →</span></span></span></a>
     </div>
     <div class="home-links">
       <a href="/blog/" data-i18n="home_blog_link">統計ブログ（毎日更新）</a>
-      <a href="#/guide" data-i18n="nav_guide">検定の選び方</a>
-      <a href="#/flow" data-i18n="nav_flow">ご依頼の流れ</a>
-      <a href="#/faq" data-i18n="nav_faq">よくある質問</a>
-      <a href="#/services/aiweb" data-i18n="home_aiweb">AI・Web支援も対応</a>
+      <a href="/guide/" data-i18n="nav_guide">検定の選び方</a>
+      <a href="/flow/" data-i18n="nav_flow">ご依頼の流れ</a>
+      <a href="/faq/" data-i18n="nav_faq">よくある質問</a>
+      <a href="/services/aiweb/" data-i18n="home_aiweb">AI・Web支援も対応</a>
     </div>
     <ul class="trust">
       <li data-i18n="trust1">見積もり・相談は無料</li>
@@ -672,7 +678,7 @@ nav .lang-toggle{font-weight:900}
     <h2 data-i18n="home_contact_head">まずは無料相談から。</h2>
     <p class="hc-sub" data-i18n="home_contact_sub">アプリ不要。ここで相談 → メールで見積もり返信（KYORYU50で12/20まで半額）→ 正式注文はココナラ。</p>
     <div class="contact-choices home-choices">
-      <a class="choice-btn choice-email" href="#/contact" data-open-form><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span><b data-i18n="choice_email">メールで相談する</b><small data-i18n="choice_email_sub">アプリ不要・無料／KYORYU50で12/20まで半額</small></span><span class="arrow" aria-hidden="true">→</span></a>
+      <a class="choice-btn choice-email" href="/contact/" data-open-form><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span><b data-i18n="choice_email">メールで相談する</b><small data-i18n="choice_email_sub">アプリ不要・無料／KYORYU50で12/20まで半額</small></span><span class="arrow" aria-hidden="true">→</span></a>
       <a class="choice-btn choice-coconala" href="https://coconala.com/users/6443532" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M4 7l1.2-3h13.6L20 7M4 7h16M4 7v13h16V7M9 20v-6h6v6"/></svg><span><b data-i18n="choice_coconala">ココナラで相談・注文</b><small data-i18n="choice_coconala_sub">正式なご注文・お支払いはこちら</small></span><span class="arrow" aria-hidden="true">↗</span></a>
     </div>
     <div class="home-social">
@@ -686,11 +692,11 @@ nav .lang-toggle{font-weight:900}
   </div>
 </section>
 
-<div class="subbar" data-view="services"><div class="wrap"><a class="back-btn" href="#/">← <span data-i18n="back_home">ホームに戻る</span></a></div></div>
-<div class="tools" data-view="services" aria-hidden="true"><div class="track" id="track"></div></div>
+<div class="subbar"><div class="wrap"><a class="back-btn" href="/">← <span data-i18n="back_home">ホームに戻る</span></a></div></div>
+<div class="tools" aria-hidden="true"><div class="track" id="track"></div></div>
 
-<div class="subbar" data-view="guide"><div class="wrap"><a class="back-btn" href="#/">← <span data-i18n="back_home">ホームに戻る</span></a></div></div>
-<section data-view="guide">
+<div class="subbar"><div class="wrap"><a class="back-btn" href="/">← <span data-i18n="back_home">ホームに戻る</span></a></div></div>
+<section>
   <div class="wrap">
     <div class="sec-head">
       <span class="en">TROUBLE</span>
@@ -704,7 +710,7 @@ nav .lang-toggle{font-weight:900}
   </div>
 </section>
 
-<section id="services" data-view="services">
+<section id="services">
   <div class="wrap">
     <div class="sec-head">
       <span class="en">SERVICES &amp; PRICE</span>
@@ -865,8 +871,8 @@ nav .lang-toggle{font-weight:900}
   </div>
 </section>
 
-<div class="subbar" data-view="flow"><div class="wrap"><a class="back-btn" href="#/">← <span data-i18n="back_home">ホームに戻る</span></a></div></div>
-<section id="flow" data-view="flow">
+<div class="subbar"><div class="wrap"><a class="back-btn" href="/">← <span data-i18n="back_home">ホームに戻る</span></a></div></div>
+<section id="flow">
   <div class="wrap split">
     <div>
       <div class="sec-head"><span class="en">DELIVERABLES</span><h2 data-i18n="deliv_head">納品物</h2></div>
@@ -889,7 +895,7 @@ nav .lang-toggle{font-weight:900}
   </div>
 </section>
 
-<section id="guide" data-view="guide">
+<section id="guide">
   <div class="wrap">
     <div class="sec-head">
       <span class="en">STATISTICS GUIDE</span>
@@ -928,8 +934,8 @@ nav .lang-toggle{font-weight:900}
   </div>
 </section>
 
-<div class="subbar" data-view="faq"><div class="wrap"><a class="back-btn" href="#/">← <span data-i18n="back_home">ホームに戻る</span></a></div></div>
-<section id="faq" data-view="faq">
+<div class="subbar"><div class="wrap"><a class="back-btn" href="/">← <span data-i18n="back_home">ホームに戻る</span></a></div></div>
+<section id="faq">
   <div class="wrap">
     <div class="sec-head">
       <span class="en">FAQ</span>
@@ -939,8 +945,8 @@ nav .lang-toggle{font-weight:900}
   </div>
 </section>
 
-<div class="subbar" data-view="contact"><div class="wrap"><a class="back-btn" href="#/">← <span data-i18n="back_home">ホームに戻る</span></a></div></div>
-<section id="contact" data-view="contact">
+<div class="subbar"><div class="wrap"><a class="back-btn" href="/">← <span data-i18n="back_home">ホームに戻る</span></a></div></div>
+<section id="contact">
   <div class="wrap">
     <div class="sec-head">
       <span class="en">CONTACT</span>
@@ -1008,7 +1014,7 @@ nav .lang-toggle{font-weight:900}
   </div>
 </section>
 
-<div class="subbar" data-view="blog"><div class="wrap"><a class="back-btn" href="#/">← <span data-i18n="back_home">ホームに戻る</span></a></div></div>
+<div class="subbar" data-view="blog"><div class="wrap"><a class="back-btn" href="/">← <span data-i18n="back_home">ホームに戻る</span></a></div></div>
 <section id="blog" data-view="blog">
   <div class="wrap">
     <div data-blog-list>
@@ -1038,7 +1044,7 @@ nav .lang-toggle{font-weight:900}
       <p class="blog-empty" id="blogEmpty">このカテゴリの記事は準備中です。明日また見に来てください。</p>
       <div class="callout" style="background:var(--card);border:3px solid var(--line);box-shadow:5px 5px 0 var(--yellow);padding:18px 20px;margin-top:34px">
         <b style="display:block;margin-bottom:5px">記事を読んでも進まないときは</b>
-        <p style="margin:0">SPSS・AMOS・SmartPLS・R・Python・NVivoの統計解析は¥3,000〜で代行・支援しています。データと仮説を送っていただければ、分析計画と無料見積もりをお返しします。<a href="#/contact" data-open-form style="font-weight:900">無料相談はこちら →</a></p>
+        <p style="margin:0">SPSS・AMOS・SmartPLS・R・Python・NVivoの統計解析は¥3,000〜で代行・支援しています。データと仮説を送っていただければ、分析計画と無料見積もりをお返しします。<a href="/contact/" data-open-form style="font-weight:900">無料相談はこちら →</a></p>
       </div>
     </div>
 
@@ -1072,7 +1078,7 @@ nav .lang-toggle{font-weight:900}
       <div class="callout"><b>よくある失敗</b><p>有意差が出るまで検定を繰り返す、除外基準を結果を見てから変える、逆転項目を処理し忘れる。この3つは査読・審査で必ず指摘されます。分析計画を先に決め、クリーニングの記録（何件をなぜ除外したか）を残しておきましょう。</p></div>
       <h2>まとめ</h2>
       <p>SPSS実証分析は「クリーニング → 記述統計 → 信頼性・妥当性 → 仮説検定 → 表作成」の順番で進めれば、迷わずに完走できます。締切が近い、AMOSのモデルが収束しない、どの検定を使うべきか判断できないといった場合は、データと仮説を送っていただければ分析計画からお手伝いします。</p>
-      <div class="article-cta"><b>SPSS実証分析、まるごとお任せください</b><p>データクリーニングから論文用の表作成まで¥3,000〜。まずは無料見積もりからどうぞ。</p><div class="final-cta"><a class="btn yellow" href="#/contact" data-open-form>このサイトで無料相談 →</a><a class="btn ghost" href="https://coconala.com/users/6443532" target="_blank" rel="noopener">ココナラで相談する →</a></div></div>
+      <div class="article-cta"><b>SPSS実証分析、まるごとお任せください</b><p>データクリーニングから論文用の表作成まで¥3,000〜。まずは無料見積もりからどうぞ。</p><div class="final-cta"><a class="btn yellow" href="/contact/" data-open-form>このサイトで無料相談 →</a><a class="btn ghost" href="https://coconala.com/users/6443532" target="_blank" rel="noopener">ココナラで相談する →</a></div></div>
       <div class="article-nav"><a href="/blog/">← ブログ一覧に戻る</a><a href="/blog/amos-sem-cfa/">次の記事：AMOS構造方程式モデリング入門 →</a></div>
     </article>
 
@@ -1108,7 +1114,7 @@ nav .lang-toggle{font-weight:900}
       <div class="callout"><b>媒介分析を行う場合</b><p>間接効果の有意性は、ブートストラップ法（5,000回程度）による95%信頼区間で確認します。信頼区間に0が含まれなければ、媒介効果が有意と判断できます。Sobel検定だけに頼る書き方は、最近の論文では減っています。</p></div>
       <h2>まとめ</h2>
       <p>AMOSのSEMは「CFAで測定モデルを固める → 適合度指標を組み合わせて判断する → 構造モデルで仮説を検証する」という順番が基本です。モデルが収束しない、適合度が出ない、媒介分析の書き方が分からないといった場合は、パス図とデータを送っていただければお手伝いします。</p>
-      <div class="article-cta"><b>AMOS・SEMのモデル構築もお任せください</b><p>CFA・媒介分析・多母集団分析まで¥3,000〜。まずは無料見積もりからどうぞ。</p><div class="final-cta"><a class="btn yellow" href="#/contact" data-open-form>このサイトで無料相談 →</a><a class="btn ghost" href="https://coconala.com/users/6443532" target="_blank" rel="noopener">ココナラで相談する →</a></div></div>
+      <div class="article-cta"><b>AMOS・SEMのモデル構築もお任せください</b><p>CFA・媒介分析・多母集団分析まで¥3,000〜。まずは無料見積もりからどうぞ。</p><div class="final-cta"><a class="btn yellow" href="/contact/" data-open-form>このサイトで無料相談 →</a><a class="btn ghost" href="https://coconala.com/users/6443532" target="_blank" rel="noopener">ココナラで相談する →</a></div></div>
       <div class="article-nav"><a href="/blog/">← ブログ一覧に戻る</a><a href="/blog/spss-inshi-bunseki/">次の記事：SPSS因子分析の手順 →</a></div>
     </article>
     <article class="article" data-article="spss-inshi-bunseki" hidden>
@@ -1137,7 +1143,7 @@ nav .lang-toggle{font-weight:900}
       <div class="callout"><b>逆転項目の処理忘れに注意</b><p>αが極端に低い・負の値になる場合、多くは逆転項目の反転処理忘れです。因子分析の前に、逆転項目の得点を反転させたか必ず確認してください。</p></div>
       <h2>まとめ</h2>
       <p>因子分析は「KMO・Bartlett確認 → 抽出法・回転の選択 → 因子数と項目の確定 → αによる信頼性確認」の流れです。因子がきれいに分かれない、αが上がらないといった場合は、項目内容とデータを合わせて見直すお手伝いをします。</p>
-      <div class="article-cta"><b>因子分析・尺度開発の支援もお任せください</b><p>EFA・CFA・信頼性分析まで¥3,000〜。まずは無料見積もりからどうぞ。</p><div class="final-cta"><a class="btn yellow" href="#/contact" data-open-form>このサイトで無料相談 →</a><a class="btn ghost" href="https://coconala.com/users/6443532" target="_blank" rel="noopener">ココナラで相談する →</a></div></div>
+      <div class="article-cta"><b>因子分析・尺度開発の支援もお任せください</b><p>EFA・CFA・信頼性分析まで¥3,000〜。まずは無料見積もりからどうぞ。</p><div class="final-cta"><a class="btn yellow" href="/contact/" data-open-form>このサイトで無料相談 →</a><a class="btn ghost" href="https://coconala.com/users/6443532" target="_blank" rel="noopener">ココナラで相談する →</a></div></div>
       <div class="article-nav"><a href="/blog/">← ブログ一覧に戻る</a><a href="/blog/spss-jukaiki/">次の記事：SPSS重回帰分析の結果の書き方 →</a></div>
     </article>
 
@@ -1167,7 +1173,7 @@ nav .lang-toggle{font-weight:900}
       <div class="callout"><b>前提条件の確認も忘れずに</b><p>残差の正規性、等分散性、外れ値（標準化残差の絶対値が3を超えるケース）を確認し、問題があれば対処したうえで結果を報告しましょう。審査では前提条件の確認有無も見られます。</p></div>
       <h2>まとめ</h2>
       <p>重回帰分析の報告は「調整済みR²とモデル全体の有意性 → 各変数のβとp値 → VIFによる多重共線性の確認」が基本セットです。統制変数の入れ方や階層的投入の設計で迷ったら、仮説と変数リストを送っていただければ分析計画をご提案します。</p>
-      <div class="article-cta"><b>回帰分析・仮説検定の支援もお任せください</b><p>重回帰・ロジスティック回帰・媒介分析まで¥3,000〜。まずは無料見積もりからどうぞ。</p><div class="final-cta"><a class="btn yellow" href="#/contact" data-open-form>このサイトで無料相談 →</a><a class="btn ghost" href="https://coconala.com/users/6443532" target="_blank" rel="noopener">ココナラで相談する →</a></div></div>
+      <div class="article-cta"><b>回帰分析・仮説検定の支援もお任せください</b><p>重回帰・ロジスティック回帰・媒介分析まで¥3,000〜。まずは無料見積もりからどうぞ。</p><div class="final-cta"><a class="btn yellow" href="/contact/" data-open-form>このサイトで無料相談 →</a><a class="btn ghost" href="https://coconala.com/users/6443532" target="_blank" rel="noopener">ココナラで相談する →</a></div></div>
       <div class="article-nav"><a href="/blog/">← ブログ一覧に戻る</a><a href="/blog/shitsumonshi-sample-size/">次の記事：質問紙調査のサンプルサイズ →</a></div>
     </article>
     <article class="article" data-article="shitsumonshi-sample-size" hidden>
@@ -1196,7 +1202,7 @@ nav .lang-toggle{font-weight:900}
       <div class="callout"><b>集めすぎにも注意</b><p>サンプルが極端に大きいと、実質的にはごく小さな差でも有意になってしまいます。p値だけでなく効果量を併記し、「統計的に有意」と「実質的に意味がある」を分けて考察することが大切です。</p></div>
       <h2>まとめ</h2>
       <p>サンプルサイズは、分析方法の目安と検出力分析の両方から決めるのが確実です。研究計画の段階でご相談いただければ、仮説に合った分析方法と必要サンプル数、質問紙の項目設計までまとめてご提案します。</p>
-      <div class="article-cta"><b>研究計画・質問紙設計からお任せください</b><p>サンプルサイズ設計・項目作成・分析計画まで¥3,000〜。まずは無料見積もりからどうぞ。</p><div class="final-cta"><a class="btn yellow" href="#/contact" data-open-form>このサイトで無料相談 →</a><a class="btn ghost" href="https://coconala.com/users/6443532" target="_blank" rel="noopener">ココナラで相談する →</a></div></div>
+      <div class="article-cta"><b>研究計画・質問紙設計からお任せください</b><p>サンプルサイズ設計・項目作成・分析計画まで¥3,000〜。まずは無料見積もりからどうぞ。</p><div class="final-cta"><a class="btn yellow" href="/contact/" data-open-form>このサイトで無料相談 →</a><a class="btn ghost" href="https://coconala.com/users/6443532" target="_blank" rel="noopener">ココナラで相談する →</a></div></div>
       <div class="article-nav"><a href="/blog/">← ブログ一覧に戻る</a><a href="/blog/nvivo-shitsusei/">次の記事：NVivo質性分析の進め方 →</a></div>
     </article>
 
@@ -1224,13 +1230,13 @@ nav .lang-toggle{font-weight:900}
       <div class="callout"><b>NVivoは「整理の道具」</b><p>NVivoが自動でテーマを見つけてくれるわけではありません。コードの命名、カテゴリ化、解釈は研究者の仕事です。ソフトの操作と分析の考え方を分けて進めると、迷いが減ります。</p></div>
       <h2>まとめ</h2>
       <p>質性分析は「逐語録準備 → コーディング → カテゴリ化・テーマ抽出 → 信頼性の確保」の流れです。逐語録の整理、コーディング支援、コードブック作成など、部分的なお手伝いも可能ですので、お気軽にご相談ください。</p>
-      <div class="article-cta"><b>NVivo質性分析の支援もお任せください</b><p>逐語録整理・コーディング・テーマ抽出まで¥6,000〜。まずは無料見積もりからどうぞ。</p><div class="final-cta"><a class="btn yellow" href="#/contact" data-open-form>このサイトで無料相談 →</a><a class="btn ghost" href="https://coconala.com/users/6443532" target="_blank" rel="noopener">ココナラで相談する →</a></div></div>
+      <div class="article-cta"><b>NVivo質性分析の支援もお任せください</b><p>逐語録整理・コーディング・テーマ抽出まで¥6,000〜。まずは無料見積もりからどうぞ。</p><div class="final-cta"><a class="btn yellow" href="/contact/" data-open-form>このサイトで無料相談 →</a><a class="btn ghost" href="https://coconala.com/users/6443532" target="_blank" rel="noopener">ココナラで相談する →</a></div></div>
       <div class="article-nav"><a href="/blog/">← ブログ一覧に戻る</a><a href="/blog/spss-jissho-bunseki/">人気記事：SPSS実証分析のやり方 →</a></div>
     </article>
   </div>
 </section>
 
-<section class="final" data-view="services">
+<section class="final">
   <div class="wrap">
     <h2 data-i18n="final_h">まずは無料見積もりから。</h2>
     <p data-i18n="final_p">「どこから頼めばいいか分からない」という段階でも大丈夫です。研究の進捗と締切を送っていただければ、必要なサービスと料金をご提案します。</p>
@@ -1239,7 +1245,7 @@ nav .lang-toggle{font-weight:900}
       <button type="button" class="coupon-code" data-copy-code aria-label="KYORYU50"><small data-i18n="coupon_code_label">クーポンコード</small><b>KYORYU50</b><span data-copy-state data-i18n="coupon_copy">コピー</span></button>
     </div>
     <div class="final-cta">
-      <a class="btn" href="#/contact" data-open-form data-i18n="hero_cta">このサイトで無料相談 →</a>
+      <a class="btn" href="/contact/" data-open-form data-i18n="hero_cta">このサイトで無料相談 →</a>
       <a class="btn ghost" href="https://coconala.com/users/6443532" target="_blank" rel="noopener" data-i18n="final_cta">ココナラで相談する（無料）→</a>
     </div>
     <p class="contact-note" data-i18n="contact_note">お問い合わせ：<a href="mailto:3834196su@gmail.com">3834196su@gmail.com</a>（担当：Muse／対応時間 9:00〜22:00）</p>
@@ -1262,8 +1268,8 @@ nav .lang-toggle{font-weight:900}
 </footer>
 
 <div class="sticky-cta">
-  <a class="btn yellow" href="#/contact" data-i18n="nav_cta">無料見積もり</a>
-  <a class="btn ghost" href="#/services" data-i18n="hero_prices">料金を見る</a>
+  <a class="btn yellow" href="/contact/" data-i18n="nav_cta">無料見積もり</a>
+  <a class="btn ghost" href="/services/" data-i18n="hero_prices">料金を見る</a>
 </div>
 
 <script>
@@ -1294,7 +1300,7 @@ document.querySelectorAll(".tab").forEach(function(tab){
   var values=["spss","amos","data","rpython","nvivo","plan","questionnaire","litreview","translation","revision","references","slides","viz","defense","coding","ai","web","ppt","line"];
   document.querySelectorAll("#cards .card").forEach(function(card,i){
     var a=document.createElement("a");
-    a.className="card-cta"; a.href="#/contact";
+    a.className="card-cta"; a.href="/contact/";
     a.setAttribute("data-open-form",""); a.setAttribute("data-service",values[i]||"other");
     a.setAttribute("data-i18n","card_cta"); a.textContent="このサービスで無料相談 →";
     card.appendChild(a);
@@ -1709,7 +1715,7 @@ function renderGuide(){
   if(selGuide>=0){
     var g=GUIDE[curLang][selGuide], t=I18N[curLang];
     answer.innerHTML='<span class="a-tool">'+t.guide_rec+g.tool+'</span><b>'+g.title+'</b><p>'+g.body+'</p>'+
-      '<p style="margin-top:10px"><a href="#/contact" data-open-form>'+t.guide_cta+'</a></p>';
+      '<p style="margin-top:10px"><a href="/contact/" data-open-form>'+t.guide_cta+'</a></p>';
     answer.classList.add("show");
   }else{
     answer.innerHTML=""; answer.classList.remove("show");
