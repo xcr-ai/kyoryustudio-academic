@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ロジスティック回帰分析のやり方｜オッズ比の読み方、SPSSの手順と論文への書き方｜恐竜スタジオ</title>
+<meta name="description" content="従属変数が二値（はい／いいえ等）のとき使うロジスティック回帰分析を解説。オッズ比と95%信頼区間の読み方、SPSSでの手順、モデル適合度と論文への報告方法をまとめました。">
+<link rel="canonical" href="https://kyoryustudio.com/blog/logistic-kaiki-bunseki/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="恐竜スタジオ">
+<meta property="og:title" content="ロジスティック回帰分析のやり方｜オッズ比の読み方、SPSSの手順と論文への書き方｜恐竜スタジオ">
+<meta property="og:description" content="従属変数が二値（はい／いいえ等）のとき使うロジスティック回帰分析を解説。オッズ比と95%信頼区間の読み方、SPSSでの手順、モデル適合度と論文への報告方法をまとめました。">
+<meta property="og:url" content="https://kyoryustudio.com/blog/logistic-kaiki-bunseki/">
+<meta property="og:image" content="https://kyoryustudio.com/assets/dino.jpg">
+<meta property="article:published_time" content="2026-12-16">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "ロジスティック回帰分析のやり方｜オッズ比の読み方、SPSSの手順と論文への書き方", "description": "従属変数が二値（はい／いいえ等）のとき使うロジスティック回帰分析を解説。オッズ比と95%信頼区間の読み方、SPSSでの手順、モデル適合度と論文への報告方法をまとめました。", "datePublished": "2026-12-16", "dateModified": "2026-12-16", "inLanguage": "ja", "author": {"@type": "Organization", "name": "恐竜スタジオ"}, "publisher": {"@type": "Organization", "name": "恐竜スタジオ", "url": "https://kyoryustudio.com/"}, "mainEntityOfPage": "https://kyoryustudio.com/blog/logistic-kaiki-bunseki/"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://kyoryustudio.com/"}, {"@type": "ListItem", "position": 2, "name": "ロジスティック回帰分析のやり方｜オッズ比の読み方、SPSSの手順と論文への書き方", "item": "https://kyoryustudio.com/blog/logistic-kaiki-bunseki/"}]}
+</script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#FFF7E6;color:#111;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;line-height:1.9}
+header{background:#FFD23F;border-bottom:3px solid #111;padding:12px 16px;display:flex;align-items:center;gap:10px;flex-wrap:nowrap}
+.logo{font-weight:900;font-size:20px;color:#111;text-decoration:none;white-space:nowrap}.logo small{display:block;font-size:11px;font-weight:700}
+.btn{display:inline-block;background:#fff;color:#111;border:2px solid #111;border-radius:10px;box-shadow:3px 3px 0 #111;padding:6px 14px;font-weight:800;text-decoration:none;white-space:nowrap}
+.btn.black{background:#111;color:#fff}
+main{max-width:820px;margin:0 auto;padding:28px 18px 48px}
+.crumb{font-size:13px;margin-bottom:14px}.crumb a{color:#111}
+.cat{display:inline-block;background:#111;color:#FFD23F;font-weight:800;font-size:13px;padding:2px 12px;border-radius:999px}
+h1{font-size:30px;line-height:1.45;margin:14px 0 8px}
+.meta{color:#555;font-size:14px;margin-bottom:18px}
+.lead{background:#fff;border:2px solid #111;border-radius:16px;padding:16px 20px;font-weight:700}
+h2{background:#FFD23F;border:2px solid #111;border-radius:12px;padding:8px 16px;font-size:21px;line-height:1.5;margin:34px 0 14px}
+p{margin:0 0 16px}a{color:#0b57d0}
+.cta{background:#111;color:#fff;border-radius:18px;padding:26px 22px;margin:40px 0 24px;text-align:center}
+.cta h2{background:none;border:none;color:#FFD23F;margin:0 0 10px;padding:0}
+.cta .btn{background:#FFD23F;margin:6px}
+.next{background:#fff;border:2px solid #111;border-radius:16px;padding:16px 20px}
+footer{border-top:3px solid #111;background:#FFD23F;text-align:center;padding:20px 16px;font-size:13px}
+footer a{color:#111;font-weight:800}
+@media(max-width:560px){h1{font-size:24px}.logo{font-size:17px}.btn{font-size:12px;padding:6px 10px}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="https://kyoryustudio.com/">🦕 恐竜スタジオ<small>学術支援・統計分析</small></a><a class="btn black" href="mailto:3834196su@gmail.com?subject=%E7%84%A1%E6%96%99%E8%A6%8B%E7%A9%8D%E3%82%82%E3%82%8A">無料見積もり</a></header>
+<main>
+<nav class="crumb"><a href="https://kyoryustudio.com/">ホーム</a> ＞ <a href="https://kyoryustudio.com/blog/">ブログ</a> ＞ ロジスティック回帰分析のやり方｜オッズ比の読み方、SPSSの手順と論文への書き方</nav>
+<article>
+<span class="cat">回帰分析・二値データ</span>
+<h1>ロジスティック回帰分析のやり方｜オッズ比の読み方、SPSSの手順と論文への書き方</h1>
+<p class="meta"><time datetime="2026-12-16">2026-12-16</time>｜恐竜スタジオ</p>
+<p class="lead">「受診した／しなかった」「離職した／しなかった」のように結果が二択のデータでは、通常の重回帰ではなくロジスティック回帰を使います。オッズ比の読み方を押さえれば、結果の解釈は難しくありません。</p>
+<h2>1. ロジスティック回帰が向いている場面</h2>
+<p>従属変数が二値（0/1）の場合、重回帰では予測値が0未満や1超になりやすく、前提も崩れます。ロジスティック回帰は「事象が起こる確率」をモデル化し、説明変数が1単位増えたときのオッズ（起こる確率÷起こらない確率）の変化を推定します。医療・看護の受診行動、教育の合否、経営の離職・購買など、幅広い分野で使われます。従属変数が3カテゴリ以上なら多項ロジスティック回帰、順序があるなら順序ロジスティック回帰を検討します。</p>
+<h2>2. SPSSでの手順と事前確認</h2>
+<p>SPSSでは「分析→回帰→二項ロジスティック」で、従属変数と共変量（説明変数）を指定します。カテゴリ変数は「カテゴリ」ボタンでダミー化の設定を確認しましょう。事前に確認したいのは、①従属変数の小さい方のカテゴリの件数が、説明変数の数に対して十分か（目安として変数1つあたり10件程度）、②説明変数同士の多重共線性、③完全分離（ある変数で結果が完全に分かれてしまう状態）がないか、の3点です。</p>
+<h2>3. オッズ比と信頼区間の読み方</h2>
+<p>出力の「Exp(B)」がオッズ比です。たとえばオッズ比1.8なら、その変数が1単位増えると事象のオッズが1.8倍になる、と読みます。判定は95%信頼区間に1が含まれているかどうかで行い、含まれていなければ統計的に有意です。注意したいのは、オッズ比は「確率が1.8倍」ではない点です。事象がまれな場合は近似できますが、頻度が高い場合は確率の変化として言い換えないよう気をつけましょう。</p>
+<h2>4. モデル全体の評価と論文への書き方</h2>
+<p>モデル全体の当てはまりは、Hosmer-Lemeshow検定や、判別的中率、疑似決定係数（Nagelkerke R2など）で確認します。論文では表に、変数ごとにオッズ比、95%信頼区間、p値を並べ、本文で「年齢が高いほど受診のオッズが高かった（OR=1.04, 95%CI [1.01, 1.07]）」のように報告します。単変量で有意だった変数だけを入れる方法は批判もあるため、投入変数の選び方を方法の節に明記しましょう。</p>
+<h2>よくある質問</h2>
+<h3>Q1. 説明変数は何個まで入れられますか。</h3>
+<p>目安は、少ない方の結果カテゴリの件数÷10程度までです。たとえば「離職した」が50人なら説明変数は5個程度が上限の目安になります。変数が多い場合は理論に基づいて絞り込みましょう。</p>
+<h3>Q2. オッズ比とリスク比はどう違いますか。</h3>
+<p>オッズ比はオッズの比、リスク比は確率の比です。前向きコホート研究ではリスク比が使われることもありますが、症例対照研究や横断調査ではオッズ比が標準です。</p>
+<h2>まとめ</h2>
+<p>ロジスティック回帰は、二値の結果に対する要因をオッズ比で示す定番の手法です。恐竜スタジオでは、SPSS・Rでのロジスティック回帰、変数の絞り込み相談、論文用の表作成まで対応しています。データの形と知りたい要因をお聞かせいただければ、無料見積もりでご提案します。12月20日まで、クーポンコード「KYORYU50」で対象サービスがお得になります。</p>
+</article>
+<div class="cta"><h2>無料見積もり受付中</h2><p>SPSS・AMOS・NVivoの分析代行・論文サポートは恐竜スタジオへ。12月20日までクーポンコード「KYORYU50」利用可。無料相談・見積もり受付中。</p><a class="btn" href="mailto:3834196su@gmail.com?subject=%E7%84%A1%E6%96%99%E8%A6%8B%E7%A9%8D%E3%82%82%E3%82%8A">メールで無料相談</a><a class="btn" href="https://kyoryustudio.com/">サイトトップへ</a></div>
+<div class="next">次の記事：<a href="https://kyoryustudio.com/blog/spss-jukaiki/">SPSS重回帰分析のやり方｜投入法・ステップワイズの選び方と結果の読み方</a></div>
+</main>
+<footer>© 2026 <a href="https://kyoryustudio.com/">恐竜スタジオ</a>｜学術支援・統計分析</footer>
+</body>
+</html>
