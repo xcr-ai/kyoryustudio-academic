@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>カイ二乗検定のやり方｜クロス集計表の読み方、期待度数とFisher正確検定の使い分け｜恐竜スタジオ</title>
+<meta name="description" content="アンケートのクロス集計で使うカイ二乗検定を解説。独立性の検定の考え方、期待度数が小さい場合のFisher正確検定、調整済み残差、論文への書き方をまとめました。">
+<link rel="canonical" href="https://kyoryustudio.com/blog/kai-ni-jo-kentei/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="恐竜スタジオ">
+<meta property="og:title" content="カイ二乗検定のやり方｜クロス集計表の読み方、期待度数とFisher正確検定の使い分け｜恐竜スタジオ">
+<meta property="og:description" content="アンケートのクロス集計で使うカイ二乗検定を解説。独立性の検定の考え方、期待度数が小さい場合のFisher正確検定、調整済み残差、論文への書き方をまとめました。">
+<meta property="og:url" content="https://kyoryustudio.com/blog/kai-ni-jo-kentei/">
+<meta property="og:image" content="https://kyoryustudio.com/assets/dino.jpg">
+<meta property="article:published_time" content="2026-12-18">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "カイ二乗検定のやり方｜クロス集計表の読み方、期待度数とFisher正確検定の使い分け", "description": "アンケートのクロス集計で使うカイ二乗検定を解説。独立性の検定の考え方、期待度数が小さい場合のFisher正確検定、調整済み残差、論文への書き方をまとめました。", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "inLanguage": "ja", "author": {"@type": "Organization", "name": "恐竜スタジオ"}, "publisher": {"@type": "Organization", "name": "恐竜スタジオ", "url": "https://kyoryustudio.com/"}, "mainEntityOfPage": "https://kyoryustudio.com/blog/kai-ni-jo-kentei/"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://kyoryustudio.com/"}, {"@type": "ListItem", "position": 2, "name": "カイ二乗検定のやり方｜クロス集計表の読み方、期待度数とFisher正確検定の使い分け", "item": "https://kyoryustudio.com/blog/kai-ni-jo-kentei/"}]}
+</script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#FFF7E6;color:#111;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;line-height:1.9}
+header{background:#FFD23F;border-bottom:3px solid #111;padding:12px 16px;display:flex;align-items:center;gap:10px;flex-wrap:nowrap}
+.logo{font-weight:900;font-size:20px;color:#111;text-decoration:none;white-space:nowrap}.logo small{display:block;font-size:11px;font-weight:700}
+.btn{display:inline-block;background:#fff;color:#111;border:2px solid #111;border-radius:10px;box-shadow:3px 3px 0 #111;padding:6px 14px;font-weight:800;text-decoration:none;white-space:nowrap}
+.btn.black{background:#111;color:#fff}
+main{max-width:820px;margin:0 auto;padding:28px 18px 48px}
+.crumb{font-size:13px;margin-bottom:14px}.crumb a{color:#111}
+.cat{display:inline-block;background:#111;color:#FFD23F;font-weight:800;font-size:13px;padding:2px 12px;border-radius:999px}
+h1{font-size:30px;line-height:1.45;margin:14px 0 8px}
+.meta{color:#555;font-size:14px;margin-bottom:18px}
+.lead{background:#fff;border:2px solid #111;border-radius:16px;padding:16px 20px;font-weight:700}
+h2{background:#FFD23F;border:2px solid #111;border-radius:12px;padding:8px 16px;font-size:21px;line-height:1.5;margin:34px 0 14px}
+p{margin:0 0 16px}a{color:#0b57d0}
+.cta{background:#111;color:#fff;border-radius:18px;padding:26px 22px;margin:40px 0 24px;text-align:center}
+.cta h2{background:none;border:none;color:#FFD23F;margin:0 0 10px;padding:0}
+.cta .btn{background:#FFD23F;margin:6px}
+.next{background:#fff;border:2px solid #111;border-radius:16px;padding:16px 20px}
+footer{border-top:3px solid #111;background:#FFD23F;text-align:center;padding:20px 16px;font-size:13px}
+footer a{color:#111;font-weight:800}
+@media(max-width:560px){h1{font-size:24px}.logo{font-size:17px}.btn{font-size:12px;padding:6px 10px}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="https://kyoryustudio.com/">🦕 恐竜スタジオ<small>学術支援・統計分析</small></a><a class="btn black" href="mailto:3834196su@gmail.com?subject=%E7%84%A1%E6%96%99%E8%A6%8B%E7%A9%8D%E3%82%82%E3%82%8A">無料見積もり</a></header>
+<main>
+<nav class="crumb"><a href="https://kyoryustudio.com/">ホーム</a> ＞ <a href="https://kyoryustudio.com/blog/">ブログ</a> ＞ カイ二乗検定のやり方｜クロス集計表の読み方、期待度数とFisher正確検定の使い分け</nav>
+<article>
+<span class="cat">カテゴリカルデータ・検定の選び方</span>
+<h1>カイ二乗検定のやり方｜クロス集計表の読み方、期待度数とFisher正確検定の使い分け</h1>
+<p class="meta"><time datetime="2026-12-18">2026-12-18</time>｜恐竜スタジオ</p>
+<p class="lead">「性別と賛否に関連はあるか」「学部によって回答傾向は違うか」——カテゴリ同士の関連を調べるのがカイ二乗検定です。クロス集計表の作り方から、つまずきやすい期待度数の条件まで整理します。</p>
+<h2>1. カイ二乗検定で分かること</h2>
+<p>カイ二乗検定（独立性の検定）は、2つのカテゴリ変数が独立かどうか、つまり一方の回答傾向がもう一方によって変わるかどうかを調べる方法です。まずクロス集計表を作り、各セルの実測度数と、独立だった場合に期待される期待度数を比べます。ずれが大きいほどカイ二乗値が大きくなり、p値が小さくなります。平均値の比較ではないため、名義尺度・順序尺度のデータに使えるのが特徴です。</p>
+<h2>2. 期待度数の条件とFisher正確検定</h2>
+<p>カイ二乗検定の近似が成り立つ目安として、期待度数が5未満のセルが全体の20％以下であることがよく挙げられます。サンプルが小さい、カテゴリが多い場合はこの条件を満たしにくくなります。その場合は、カテゴリを意味のある形で統合するか、Fisherの正確検定（2×2表以外では拡張版）を使うのが適切です。統合する際は、結果を見てから都合よくまとめるのではなく、理論的な根拠を方法の節に明記しましょう。</p>
+<h2>3. 有意だったら次に何を見るか</h2>
+<p>有意差が出ても、それだけでは「どのセルがずれているか」は分かりません。そこで調整済み残差を確認し、絶対値が1.96を超えるセルを「期待より多い／少ない」と解釈します。あわせて、関連の強さを示すCramérのV（目安：0.1小、0.3中、0.5大）を報告すると、サンプルサイズに左右されない大きさが伝わります。表には度数だけでなく行％または列％を併記し、どちらを基準にした割合かを明示してください。</p>
+<h2>4. SPSS手順と論文への書き方</h2>
+<p>SPSSでは「分析→記述統計→クロス集計表」で行・列を指定し、統計量でカイ二乗とファイ・CramérのV、セルで期待度数と調整済み残差にチェックを入れます。論文では「性別と賛否に関連が見られた（χ²(1)=6.84, p=.009, V=.21）」のように、自由度・p値・効果量を並べて報告します。有意でなかった場合も、表と効果量を示すことで「関連が小さい」ことが読み手に伝わります。</p>
+<h2>よくある質問</h2>
+<h3>Q1. 順序尺度（5段階評価）にも使えますか。</h3>
+<p>使えますが、順序の情報を使わないため検出力が落ちることがあります。中央値比較（Mann-Whitney検定など）や順序ロジスティック回帰の方が適している場合もあります。</p>
+<h3>Q2. 対応のあるデータ（前後比較）でも使えますか。</h3>
+<p>同一対象の前後で賛否が変わったかを見る場合は、McNemar検定が適切です。カイ二乗検定は独立した群同士の比較に使います。</p>
+<h2>まとめ</h2>
+<p>カイ二乗検定は、クロス集計表・期待度数・調整済み残差・効果量までそろえて初めて解釈できる検定です。恐竜スタジオでは、SPSSでのクロス集計から論文の表・報告文の作成まで対応しています。データと比べたい項目をお送りいただければ、無料見積もりでご提案します。12月20日まで、クーポンコード「KYORYU50」で対象サービスがお得になります。</p>
+</article>
+<div class="cta"><h2>無料見積もり受付中</h2><p>SPSS・AMOS・NVivoの分析代行・論文サポートは恐竜スタジオへ。12月20日までクーポンコード「KYORYU50」利用可。無料相談・見積もり受付中。</p><a class="btn" href="mailto:3834196su@gmail.com?subject=%E7%84%A1%E6%96%99%E8%A6%8B%E7%A9%8D%E3%82%82%E3%82%8A">メールで無料相談</a><a class="btn" href="https://kyoryustudio.com/">サイトトップへ</a></div>
+<div class="next">次の記事：<a href="https://kyoryustudio.com/blog/t-kentei-erabikata/">t検定の選び方｜対応のある・ない、Welch・Mann-Whitneyの使い分け完全ガイド</a></div>
+</main>
+<footer>© 2026 <a href="https://kyoryustudio.com/">恐竜スタジオ</a>｜学術支援・統計分析</footer>
+</body>
+</html>
